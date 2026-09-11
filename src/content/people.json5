@@ -1,0 +1,17 @@
+// Keys are stable person IDs referenced by books, videos, and posts.
+{
+  "karl-voit": {
+    name: "Karl Voit",
+    description: "Researcher and writer focused on personal information management.",
+    url: "https://karl-voit.at/",
+  },
+  "martin-wimpress": {
+    name: "Martin Wimpress",
+    description: "Linux developer and co-founder of the Ubuntu MATE project.",
+    url: "https://wimpysworld.com/",
+  },
+  "dusty-phillips": {
+    name: "Dusty Phillips",
+    description: "Software developer and author writing about programming tools and practices.",
+  },
+}

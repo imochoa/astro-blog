@@ -27,7 +27,7 @@ repos:
         name: prettier (check)
         entry: pnpm exec prettier --check
         language: system
-        files: \.(astro|svelte|ts|tsx|js|jsx|mjs|cjs|json|mdx?|css|ya?ml)$
+        files: \.(astro|svelte|ts|tsx|js|jsx|mjs|cjs|json5?|mdx?|css|ya?ml)$
         exclude: ^public/embeds/lvgl/
         pass_filenames: true
         require_serial: true

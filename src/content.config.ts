@@ -1,9 +1,12 @@
 import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import JSON5 from "json5";
+
+const json5File = (fileName: string) => file(fileName, { parser: JSON5.parse });
 
 const tags = defineCollection({
-  loader: file("src/content/tags.json"),
+  loader: json5File("src/content/tags.json5"),
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
@@ -11,7 +14,7 @@ const tags = defineCollection({
 });
 
 const people = defineCollection({
-  loader: file("src/content/people.json"),
+  loader: json5File("src/content/people.json5"),
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
@@ -20,7 +23,7 @@ const people = defineCollection({
 });
 
 const books = defineCollection({
-  loader: file("src/content/books.json"),
+  loader: json5File("src/content/books.json5"),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -33,7 +36,7 @@ const books = defineCollection({
 });
 
 const videos = defineCollection({
-  loader: file("src/content/videos.json"),
+  loader: json5File("src/content/videos.json5"),
   schema: z.object({
     title: z.string(),
     description: z.string(),
