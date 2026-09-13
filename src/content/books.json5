@@ -1,9 +1,15 @@
 // Keys are stable book IDs referenced by post frontmatter.
 {
-  lazyvim: {
+  "dusty-phillips-lazyvim": {
     title: "LazyVim for Ambitious Developers",
     description: "A practical guide to using and extending LazyVim.",
     authors: ["dusty-phillips"],
-    readAt: "2026-09-01",
+    readAt: "2026-02-23",
+  },
+  "knezevic-nix-hm": {
+    title: "Setting up zsh completions for tools installed via home-manager",
+    authors: ["nikola-knezevic"],
+    url: "https://knezevic.ch/posts/zsh-completion-for-tools-installed-via-home-manager/",
+    readAt: "2026-02-23",
   },
 }

@@ -14,4 +14,14 @@
     name: "Dusty Phillips",
     description: "Software developer and author writing about programming tools and practices.",
   },
+  "alex-kessler": {
+    name: "Alex Kessler",
+    description: "",
+    url: "https://www.youtube.com/@HealthyHomeGuide",
+  },
+  "nikola-knezevic": {
+    name: "Nikola Knežević",
+    description: "",
+    url: "https://knezevic.ch/",
+  },
 }
