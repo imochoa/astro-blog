@@ -18,7 +18,7 @@ const people = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
-    url: z.url().optional(),
+    url: z.array(z.url()).default([]),
   }),
 });
 

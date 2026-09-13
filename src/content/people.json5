@@ -3,12 +3,12 @@
   "karl-voit": {
     name: "Karl Voit",
     description: "Researcher and writer focused on personal information management.",
-    url: "https://karl-voit.at/",
+    url: ["https://karl-voit.at/"],
   },
   "martin-wimpress": {
     name: "Martin Wimpress",
     description: "Linux developer and co-founder of the Ubuntu MATE project.",
-    url: "https://wimpysworld.com/",
+    url: ["https://wimpysworld.com/"],
   },
   "dusty-phillips": {
     name: "Dusty Phillips",
@@ -17,11 +17,11 @@
   "alex-kessler": {
     name: "Alex Kessler",
     description: "",
-    url: "https://www.youtube.com/@HealthyHomeGuide",
+    url: ["https://www.youtube.com/@HealthyHomeGuide"],
   },
   "nikola-knezevic": {
     name: "Nikola Knežević",
     description: "",
-    url: "https://knezevic.ch/",
+    url: ["https://knezevic.ch/"],
   },
 }
