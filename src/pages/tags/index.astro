@@ -51,7 +51,7 @@ const sortedVideos = videos.sort((a, b) =>
 
 <BasicLayout
   title="Tags"
-  description="Browse posts by tag or explore referenced people, books, and videos."
+  description="Browse posts by tag or explore referenced people, works, and media."
 >
   <header class="page-header">
     <p class="eyebrow">Browse</p>
@@ -82,7 +82,7 @@ const sortedVideos = videos.sort((a, b) =>
     <div class="directory-tabs">
       <label id="tags-view-label" for="browse-tags">Posts by tag</label>
       <label id="references-view-label" for="browse-references">
-        Books, videos &amp; people
+        Works, media &amp; people
       </label>
     </div>
 
@@ -163,12 +163,12 @@ const sortedVideos = videos.sort((a, b) =>
 
         <section class="directory-section" aria-labelledby="books-heading">
           <header class="section-header">
-            <h2 id="books-heading">Books</h2>
-            <p>Books referenced by the blog.</p>
+            <h2 id="books-heading">Written references</h2>
+            <p>Books, articles, websites, and other written references.</p>
           </header>
           <MediaList
             entries={sortedBooks}
-            emptyMessage="No books listed yet."
+            emptyMessage="No written references listed yet."
           />
         </section>
 

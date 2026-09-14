@@ -2,6 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import JSON5 from "json5";
+import { REFERENCE_TYPES } from "./lib/reference-types";
 
 const json5File = (fileName: string) => file(fileName, { parser: JSON5.parse });
 
@@ -28,6 +29,7 @@ const books = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     authors: z.array(reference("people")).min(1),
+    type: z.enum(REFERENCE_TYPES).default("book"),
     url: z.url().optional(),
     isbn: z.string().optional(),
     publishedAt: z.coerce.date().optional(),
