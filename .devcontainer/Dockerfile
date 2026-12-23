@@ -4,10 +4,10 @@
 # normal container instructions so the image is portable and buildable with any
 # OCI builder (docker or podman).
 #
-# Node 24 is the current LTS and even-numbered (Astro only supports even Node
-# majors). Node stays the runtime for Astro and the scripts; Bun is the package
+# Use an even-numbered Node release (Astro only supports even Node majors).
+# Node stays the runtime for Astro and the scripts; Bun is the package
 # manager and script runner.
-FROM docker.io/library/node:24-bookworm
+FROM docker.io/library/node:26-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive
 
