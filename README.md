@@ -70,8 +70,9 @@ references to `src/content/books.json5` and videos to
 frontmatter. A written reference can set `type` to `article`, `blog-post`,
 `book`, `documentation`, `paper`, `report`, or `website`; entries without a
 `type` default to `book`. The build fails if any of those references, or a
-reference's people, point to a missing entry. The post gets a standard list of the referenced items, and each generated reference page lists
-the posts that mention it. Author and creator IDs come from
+reference's people, point to a missing entry. The post gets a standard list of
+the referenced items, and each generated reference page lists the posts that
+mention it. Author and creator IDs come from
 `src/content/people.json5`.
 
 Write math with `$...$` or `$$...$$`; it is rendered to local KaTeX HTML and

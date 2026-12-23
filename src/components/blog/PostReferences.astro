@@ -21,33 +21,31 @@ const entries = [...books, ...videos]
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 
-{
-  (referencedPeople.length > 0 || entries.length > 0) && (
-    <section class="post-references" aria-labelledby="references-heading">
-      <h2 id="references-heading">References</h2>
+{(referencedPeople.length > 0 || entries.length > 0) && (
+  <section class="post-references" aria-labelledby="references-heading">
+    <h2 id="references-heading">References</h2>
 
-      {referencedPeople.length > 0 && (
-        <section class="reference-group" aria-labelledby="people-heading">
-          <h3 id="people-heading">People</h3>
-          <ul class="people-list" role="list">
-            {referencedPeople.map((person) => (
-              <li>
-                <a href={`/people/${person.id}/`}>{person.data.name}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+    {referencedPeople.length > 0 && (
+      <section class="reference-group" aria-labelledby="people-heading">
+        <h3 id="people-heading">People</h3>
+        <ul class="people-list" role="list">
+          {referencedPeople.map((person) => (
+            <li>
+              <a href={`/people/${person.id}/`}>{person.data.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
-      {entries.length > 0 && (
-        <section class="reference-group" aria-labelledby="works-heading">
-          <h3 id="works-heading">Works and media</h3>
-          <MediaList {entries} />
-        </section>
-      )}
-    </section>
-  )
-}
+    {entries.length > 0 && (
+      <section class="reference-group" aria-labelledby="works-heading">
+        <h3 id="works-heading">Works and media</h3>
+        <MediaList {entries} />
+      </section>
+    )}
+  </section>
+)}
 
 <style>
   .post-references {
