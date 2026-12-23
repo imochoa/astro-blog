@@ -1,0 +1,88 @@
+---
+import { getEntry } from "astro:content";
+import MediaList from "@/components/blog/MediaList.astro";
+import type { MediaEntry, PersonEntry, PostEntry } from "@/lib/posts";
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const [people, books, videos] = await Promise.all([
+  Promise.all(post.data.people.map((person) => getEntry(person))),
+  Promise.all(post.data.books.map((book) => getEntry(book))),
+  Promise.all(post.data.videos.map((video) => getEntry(video))),
+]);
+const referencedPeople = people
+  .filter((entry): entry is PersonEntry => entry !== undefined)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const entries = [...books, ...videos]
+  .filter((entry): entry is MediaEntry => entry !== undefined)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+{(referencedPeople.length > 0 || entries.length > 0) && (
+  <section class="post-references" aria-labelledby="references-heading">
+    <h2 id="references-heading">References</h2>
+
+    {referencedPeople.length > 0 && (
+      <section class="reference-group" aria-labelledby="people-heading">
+        <h3 id="people-heading">People</h3>
+        <ul class="people-list" role="list">
+          {referencedPeople.map((person) => (
+            <li>
+              <a href={`/people/${person.id}/`}>{person.data.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {entries.length > 0 && (
+      <section class="reference-group" aria-labelledby="works-heading">
+        <h3 id="works-heading">Works and media</h3>
+        <MediaList {entries} />
+      </section>
+    )}
+  </section>
+)}
+
+<style>
+  .post-references {
+    width: min(100%, 48rem);
+    display: grid;
+    gap: var(--space-lg);
+    margin: var(--space-xl) auto 0;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .reference-group {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .people-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .people-list a {
+    display: block;
+    padding: 0.35rem var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    text-decoration: none;
+  }
+
+  .people-list a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

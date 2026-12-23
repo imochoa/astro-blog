@@ -1,7 +1,11 @@
 ---
 import { getEntry, render, type CollectionEntry } from "astro:content";
+import Book from "@/components/blog/Book.astro";
+import Person from "@/components/blog/Person.astro";
 import PostNavigation from "@/components/blog/PostNavigation.astro";
+import PostReferences from "@/components/blog/PostReferences.astro";
 import TableOfContents from "@/components/blog/TableOfContents.astro";
+import Video from "@/components/blog/Video.astro";
 import FormattedDate from "@/ui/FormattedDate.astro";
 import BasicLayout from "@/layouts/BasicLayout.astro";
 import { getPosts } from "@/lib/posts";
@@ -22,7 +26,13 @@ interface Props {
 const { post } = Astro.props;
 const rendered = await render(post);
 const { Content } = rendered;
-const mdxComponents = "components" in rendered ? rendered.components : {};
+const mdxComponents =
+  "components" in rendered &&
+  typeof rendered.components === "object" &&
+  rendered.components !== null
+    ? rendered.components
+    : {};
+const contentComponents = { Book, Person, Video, ...mdxComponents };
 const tocHeadings = rendered.headings.filter(
   ({ depth }) => depth >= 2 && depth <= 3,
 );
@@ -51,47 +61,43 @@ const nextPage = next ? `/blog/${next.id}/` : undefined;
     <header class="page-header">
       <p class="post-dates">
         <FormattedDate date={post.data.publishedAt} label="Published" />
-        {
-          post.data.updatedAt && (
-            <>
-              <span aria-hidden="true"> · </span>
-              <FormattedDate date={post.data.updatedAt} label="Updated" />
-            </>
-          )
-        }
+        {post.data.updatedAt && (
+          <>
+            <span aria-hidden="true"> · </span>
+            <FormattedDate date={post.data.updatedAt} label="Updated" />
+          </>
+        )}
       </p>
       <h1 data-pagefind-meta="title">{post.data.title}</h1>
       <p>{post.data.description}</p>
-      {
-        tags.length > 0 && (
-          <ul class="tag-list" role="list" aria-label="Tags">
-            {tags.map(
-              (tag) =>
-                tag && (
-                  <li>
-                    <a class="tag" href={`/tags/${tag.id}/`}>
-                      {tag.data.name}
-                    </a>
-                  </li>
-                ),
-            )}
-          </ul>
-        )
-      }
+      {tags.length > 0 && (
+        <ul class="tag-list" role="list" aria-label="Tags">
+          {tags.map(
+            (tag) =>
+              tag && (
+                <li>
+                  <a class="tag" href={`/tags/${tag.id}/`}>
+                    {tag.data.name}
+                  </a>
+                </li>
+              ),
+          )}
+        </ul>
+      )}
     </header>
 
-    <div class="post-body">
-      {
-        tocHeadings.length >= 2 && (
-          <aside class="toc-column" data-pagefind-ignore>
-            <TableOfContents headings={tocHeadings} />
-          </aside>
-        )
-      }
+    <div class:list={["post-body", { "has-toc": tocHeadings.length >= 2 }]}>
+      {tocHeadings.length >= 2 && (
+        <aside class="toc-column" data-pagefind-ignore>
+          <TableOfContents headings={tocHeadings} />
+        </aside>
+      )}
       <div class="prose">
-        <Content components={mdxComponents} />
+        <Content components={contentComponents} />
       </div>
     </div>
+
+    <PostReferences {post} />
   </article>
 
   <PostNavigation {previous} {next} />

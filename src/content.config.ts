@@ -1,9 +1,13 @@
 import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import JSON5 from "json5";
+import { REFERENCE_TYPES } from "./lib/reference-types";
+
+const json5File = (fileName: string) => file(fileName, { parser: JSON5.parse });
 
 const tags = defineCollection({
-  loader: file("src/content/tags.json"),
+  loader: json5File("src/content/tags.json5"),
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
@@ -11,39 +15,40 @@ const tags = defineCollection({
 });
 
 const people = defineCollection({
-  loader: file("src/content/people.json"),
+  loader: json5File("src/content/people.json5"),
   schema: z.object({
     name: z.string(),
-    description: z.string(),
-    url: z.url().optional(),
+    description: z.string().optional(),
+    url: z.array(z.url()).default([]),
   }),
 });
 
-const sharedEntryFields = {
-  title: z.string(),
-  description: z.string(),
-  draft: z.boolean().default(false),
-  tags: z.array(reference("tags")).default([]),
-};
+const books = defineCollection({
+  loader: json5File("src/content/books.json5"),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    authors: z.array(reference("people")).min(1),
+    type: z.enum(REFERENCE_TYPES).default("book"),
+    url: z.url().optional(),
+    isbn: z.string().optional(),
+    publishedAt: z.coerce.date().optional(),
+    readAt: z.coerce.date().optional(),
+  }),
+});
 
-function tagsWith(automaticTag: string) {
-  return z.preprocess(
-    (value) => {
-      const entryTags = Array.isArray(value) ? value : [];
-      const hasAutomaticTag = entryTags.some(
-        (tag) =>
-          tag === automaticTag ||
-          (typeof tag === "object" &&
-            tag !== null &&
-            (("id" in tag && tag.id === automaticTag) ||
-              ("slug" in tag && tag.slug === automaticTag))),
-      );
-
-      return hasAutomaticTag ? entryTags : [automaticTag, ...entryTags];
-    },
-    z.array(reference("tags")),
-  );
-}
+const videos = defineCollection({
+  loader: json5File("src/content/videos.json5"),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    creators: z.array(reference("people")).min(1),
+    url: z.url().optional(),
+    duration: z.string().optional(),
+    publishedAt: z.coerce.date().optional(),
+    watchedAt: z.coerce.date().optional(),
+  }),
+});
 
 const posts = defineCollection({
   loader: glob({
@@ -51,38 +56,16 @@ const posts = defineCollection({
     pattern: ["**/*.{md,mdx}", "!**/AGENTS.md"],
   }),
   schema: z.object({
-    ...sharedEntryFields,
+    title: z.string(),
+    description: z.string(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+    tags: z.array(reference("tags")).default([]),
+    people: z.array(reference("people")).default([]),
+    books: z.array(reference("books")).default([]),
+    videos: z.array(reference("videos")).default([]),
     socialImage: z.string().startsWith("/").optional(),
-  }),
-});
-
-const books = defineCollection({
-  loader: glob({
-    base: "./src/content/books",
-    pattern: "**/*.{md,mdx}",
-  }),
-  schema: z.object({
-    ...sharedEntryFields,
-    tags: tagsWith("book"),
-    authors: z.array(reference("people")).min(1),
-    readAt: z.coerce.date(),
-    link: z.url().optional(),
-  }),
-});
-
-const videos = defineCollection({
-  loader: glob({
-    base: "./src/content/videos",
-    pattern: "**/*.{md,mdx}",
-  }),
-  schema: z.object({
-    ...sharedEntryFields,
-    tags: tagsWith("video"),
-    creators: z.array(reference("people")).min(1),
-    watchedAt: z.coerce.date(),
-    url: z.url(),
   }),
 });
 

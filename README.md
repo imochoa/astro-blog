@@ -13,7 +13,7 @@ just up          # devcontainer up (podman)
 
 The container is built from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) —
 no devcontainer _features_, everything is a normal container instruction. It ships
-Node 24, pnpm (via Corepack), `just`, and `pre-commit`.
+Node 24, Bun, `just`, and `pre-commit`.
 
 From a local VS Code window, run the **Dev Container: Create or start** task to
 invoke `just up`. Once attached to the container, the other VS Code tasks wrap
@@ -50,19 +50,70 @@ updatedAt: 2026-08-20 # optional
 socialImage: /social/my-post.png # optional; place the file under public/
 tags:
   - astro
+books:
+  - lazyvim # optional written reference from src/content/books.json5
+videos:
+  - 20260831-tagging # optional reference to src/content/videos.json5
 draft: false
 ---
 ```
 
-Define tags once in `src/content/tags.json`. Post tag references are checked
-against that file during `astro check`. Post-specific assets can live under
+Define tags once in `src/content/tags.json5`. The build fails if a post
+references a tag that is not defined there. Post-specific assets can live under
 `src/content/posts/assets/` and be imported from MDX with the `@posts/*` alias.
 The blog index uses Astro's built-in pagination, with the page size configured
 in `src/lib/posts.ts`.
 
+Written works and videos are reference data rather than posts. Add written
+references to `src/content/books.json5` and videos to
+`src/content/videos.json5`, then list their IDs in a post's `books` or `videos`
+frontmatter. A written reference can set `type` to `article`, `blog-post`,
+`book`, `documentation`, `paper`, `report`, or `website`; entries without a
+`type` default to `book`. The build fails if any of those references, or a
+reference's people, point to a missing entry. The post gets a standard list of
+the referenced items, and each generated reference page lists the posts that
+mention it. Author and creator IDs come from
+`src/content/people.json5`.
+
 Write math with `$...$` or `$$...$$`; it is rendered to local KaTeX HTML and
 MathML during the build. The Sätteri compatibility bridge is explained in
 [`docs/markdown-math.md`](docs/markdown-math.md).
+
+## Pulling posts from Joplin
+
+[`scripts/pull-joplin.py`](scripts/pull-joplin.py) reads selected notes directly
+from Joplin Desktop's Web Clipper REST API. Run it on the host, where the desktop
+application is available. It requires [uv](https://docs.astral.sh/uv/) and reads
+the API token from the environment:
+
+```sh
+export JOPLIN_TOKEN='token from Joplin Web Clipper settings'
+just joplin-list --search "part of a note title"
+```
+
+Add the resulting note ID and its destination to
+[`joplin-notes.toml`](joplin-notes.toml):
+
+```toml
+[[notes]]
+id = "0123456789abcdef0123456789abcdef"
+path = "src/content/posts/example.md"
+```
+
+Pulling is a dry run by default. Pass `--no-dry-run` to write the Markdown and
+any attached resources:
+
+```sh
+just joplin-pull
+just joplin-pull --no-dry-run
+```
+
+The note body is written as-is, so a note destined for the posts collection must
+contain the frontmatter described above. Attached Joplin resources are placed in
+a sibling `<post>.assets/` directory and their `:/resource-id` links are
+rewritten. Joplin links to other notes are left unchanged and reported as
+warnings. The script does not perform two-way synchronization or delete local
+files.
 
 ## Discovery and metadata
 
@@ -74,7 +125,7 @@ and sitemap discovery links, and `BlogPosting` structured data for posts.
 
 Pagefind builds the search index into `dist/pagefind/` after every production
 build. In development, `astro-pagefind` serves the most recently built index
-from `dist/` through the Astro dev server. Run `pnpm run build` after changing
+from `dist/` through the Astro dev server. Run `bun run build` after changing
 published content when you need to refresh development search results.
 
 ## CI
@@ -108,4 +159,4 @@ Node base image up to date. Point your Renovate app/self-hosted runner at the re
 
 ## Package manager
 
-pnpm, pinned via the `packageManager` field in `package.json` and provided by Corepack.
+Bun, pinned by the `oven/bun` image tag in `.devcontainer/Dockerfile`. Node remains the runtime for Astro and the scripts.

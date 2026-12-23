@@ -1,48 +1,293 @@
 ---
 import { getCollection } from "astro:content";
+import MediaList from "@/components/blog/MediaList.astro";
 import BasicLayout from "@/layouts/BasicLayout.astro";
-import { getFeedEntries } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
 
-const [tags, entries] = await Promise.all([
+const [tags, people, books, videos, posts] = await Promise.all([
   getCollection("tags"),
-  getFeedEntries(),
+  getCollection("people"),
+  getCollection("books"),
+  getCollection("videos"),
+  getPosts(),
 ]);
 
-const entryCounts = new Map<string, number>();
-for (const entry of entries) {
-  for (const tag of entry.data.tags) {
-    entryCounts.set(tag.id, (entryCounts.get(tag.id) ?? 0) + 1);
+const tagCounts = new Map<string, number>();
+const personPostCounts = new Map<string, number>();
+const personWorkCounts = new Map<string, number>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag.id, (tagCounts.get(tag.id) ?? 0) + 1);
+  }
+
+  for (const person of post.data.people) {
+    personPostCounts.set(person.id, (personPostCounts.get(person.id) ?? 0) + 1);
+  }
+}
+
+for (const entry of [...books, ...videos]) {
+  const entryPeople =
+    entry.collection === "books" ? entry.data.authors : entry.data.creators;
+
+  for (const person of entryPeople) {
+    personWorkCounts.set(person.id, (personWorkCounts.get(person.id) ?? 0) + 1);
   }
 }
 
 const usedTags = tags
-  .filter((tag) => entryCounts.has(tag.id))
+  .filter((tag) => tagCounts.has(tag.id))
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const sortedPeople = people.sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
+const sortedBooks = books.sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+const sortedVideos = videos.sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
 ---
 
-<BasicLayout title="Tags" description="Browse entries by tag.">
+<BasicLayout
+  title="Tags"
+  description="Browse posts by tag or explore referenced people, works, and media."
+>
   <header class="page-header">
-    <p class="eyebrow">Topics</p>
+    <p class="eyebrow">Browse</p>
     <h1>Tags</h1>
+    <p>Browse posts by topic or explore references from across the blog.</p>
   </header>
 
-  <ul class="tag-index" role="list">
-    {
-      usedTags.map((tag) => {
-        const entryCount = entryCounts.get(tag.id) ?? 0;
+  <fieldset class="directory-browser">
+    <legend>Choose what to browse</legend>
+    <input
+      class="view-option"
+      type="radio"
+      name="directory-view"
+      id="browse-tags"
+      value="tags"
+      checked
+      data-directory-view
+    />
+    <input
+      class="view-option"
+      type="radio"
+      name="directory-view"
+      id="browse-references"
+      value="references"
+      data-directory-view
+    />
 
-        return (
-          <li>
-            <a class="tag-card" href={`/tags/${tag.id}/`}>
-              <h2>{tag.data.name}</h2>
-              {tag.data.description && <p>{tag.data.description}</p>}
-              <small>
-                {entryCount} {entryCount === 1 ? "entry" : "entries"}
-              </small>
-            </a>
-          </li>
-        );
-      })
-    }
-  </ul>
+    <div class="directory-tabs">
+      <label id="tags-view-label" for="browse-tags">
+        Posts by tag
+      </label>
+      <label id="references-view-label" for="browse-references">
+        Works, media &amp; people
+      </label>
+    </div>
+
+    <section
+      id="tags-panel"
+      class="directory-panel"
+      aria-labelledby="tags-view-label"
+    >
+      <ul class="tag-index" role="list">
+        {usedTags.map((tag) => {
+          const entryCount = tagCounts.get(tag.id) ?? 0;
+
+          return (
+            <li>
+              <a class="directory-card tag-card" href={`/tags/${tag.id}/`}>
+                <span class="directory-card-kind">
+                  <span aria-hidden="true">#</span> Tag
+                </span>
+                <h2>{tag.data.name}</h2>
+                {tag.data.description && <p>{tag.data.description}</p>}
+                <small>
+                  {entryCount} {entryCount === 1 ? "post" : "posts"}
+                </small>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section
+      id="references"
+      class="directory-panel"
+      aria-labelledby="references-view-label"
+    >
+      <div class="directory-sections">
+        <section class="directory-section" aria-labelledby="people-heading">
+          <header class="section-header">
+            <h2 id="people-heading">People</h2>
+            <p>People mentioned in posts or credited for listed works.</p>
+          </header>
+
+          <ul class="tag-index" role="list">
+            {sortedPeople.map((person) => {
+              const postCount = personPostCounts.get(person.id) ?? 0;
+              const workCount = personWorkCounts.get(person.id) ?? 0;
+              const counts = [
+                workCount > 0 &&
+                  `${workCount} ${workCount === 1 ? "work" : "works"}`,
+                postCount > 0 &&
+                  `${postCount} ${postCount === 1 ? "post" : "posts"}`,
+              ].filter((count): count is string => Boolean(count));
+
+              return (
+                <li>
+                  <a
+                    class="directory-card person-card"
+                    href={`/people/${person.id}/`}
+                  >
+                    <span class="directory-card-kind">
+                      <span aria-hidden="true">@</span> Person
+                    </span>
+                    <h3>{person.data.name}</h3>
+                    {person.data.description && (
+                      <p>{person.data.description}</p>
+                    )}
+                    {counts.length > 0 && <small>{counts.join(" · ")}</small>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section class="directory-section" aria-labelledby="books-heading">
+          <header class="section-header">
+            <h2 id="books-heading">Written references</h2>
+            <p>Books, articles, websites, and other written references.</p>
+          </header>
+          <MediaList
+            entries={sortedBooks}
+            emptyMessage="No written references listed yet."
+          />
+        </section>
+
+        <section class="directory-section" aria-labelledby="videos-heading">
+          <header class="section-header">
+            <h2 id="videos-heading">Videos</h2>
+            <p>Videos referenced by the blog.</p>
+          </header>
+          <MediaList
+            entries={sortedVideos}
+            emptyMessage="No videos listed yet."
+          />
+        </section>
+      </div>
+    </section>
+  </fieldset>
+
+  <script>
+    const viewOptions = document.querySelectorAll<HTMLInputElement>(
+      "[data-directory-view]",
+    );
+
+    const selectHashView = () => {
+      const value = location.hash === "#references" ? "references" : "tags";
+      const option = Array.from(viewOptions).find(
+        (candidate) => candidate.value === value,
+      );
+      if (option) option.checked = true;
+    };
+
+    selectHashView();
+    addEventListener("hashchange", selectHashView);
+
+    viewOptions.forEach((option) => {
+      option.addEventListener("change", () => {
+        if (!option.checked) return;
+        const hash = option.value === "references" ? "#references" : "";
+        history.replaceState(null, "", `${location.pathname}${hash}`);
+      });
+    });
+  </script>
 </BasicLayout>
+
+<style>
+  .directory-browser {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .directory-browser > legend,
+  .view-option {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .directory-tabs {
+    width: fit-content;
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: var(--space-xl);
+    padding: 0.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .directory-tabs label {
+    padding: 0.55rem var(--space-md);
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #browse-tags:checked ~ .directory-tabs label[for="browse-tags"],
+  #browse-references:checked ~ .directory-tabs label[for="browse-references"] {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+
+  #browse-tags:focus-visible ~ .directory-tabs label[for="browse-tags"],
+  #browse-references:focus-visible
+    ~ .directory-tabs
+    label[for="browse-references"] {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .directory-panel {
+    display: none;
+  }
+
+  #browse-tags:checked ~ #tags-panel,
+  #browse-references:checked ~ #references {
+    display: block;
+  }
+
+  @media (max-width: 34rem) {
+    .directory-tabs {
+      width: 100%;
+      border-radius: var(--radius-lg);
+    }
+
+    .directory-tabs label {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding-inline: var(--space-sm);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+  }
+</style>

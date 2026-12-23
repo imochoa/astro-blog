@@ -1,6 +1,10 @@
 # astro-blog task runner. Run `just` with no arguments to list recipes.
-# These recipes are meant to run inside the devcontainer, where pnpm, just and
+# These recipes are meant to run inside the devcontainer, where bun, just and
 # pre-commit are all provided. The "ci" recipe is the same gate used locally.
+
+alias f := format
+alias d := dev
+alias b := build
 
 # List available recipes
 default:
@@ -8,64 +12,64 @@ default:
 
 # Install dependencies
 install:
-    pnpm install
+    bun install
 
 # Update
 update:
-    pnpx @astrojs/upgrade
+    bunx @astrojs/upgrade
 
 # Install dependencies for CI (fails if the lockfile is stale)
 install-ci:
-    pnpm install --frozen-lockfile
+    bun install --frozen-lockfile
 
 [group("package.json")]
 list-npm:
-    npm run
+    bun run
 
 # Get list with...
 # jq ".scripts | keys" < package.json
-[arg("cmd", pattern="start|build|check|check:links|dev|format|format:check|generate:assets|lint|lint:fix|prebuild|preview", help="What pnpm package.json command to run")]
-pnpm cmd:
-    pnpm run {{ cmd }}
+[arg("cmd", pattern="start|build|check|check:links|dev|format|format:check|generate:assets|lint|lint:fix|prebuild|preview", help="What bun package.json command to run")]
+bun cmd:
+    bun run {{ cmd }}
 
 # Start the Astro dev server on http://localhost:4321
 [group("package.json")]
-dev: (pnpm "dev")
+dev: (bun "dev")
 
 [group("package.json")]
-prebuild: (pnpm "prebuild")
+prebuild: (bun "prebuild")
 
 # Production build
 [group("package.json")]
-build: (pnpm "build")
+build: (bun "build")
 
 # Preview the production build
 [group("package.json")]
-preview: (pnpm "preview")
+preview: (bun "preview")
 
 # Build the site, then validate its internal links and heading fragments
 [group("package.json")]
-check-links: build && (pnpm "check:links")
+check-links: build && (bun "check:links")
 
 # Diagnostics / type check (astro check)
 [group("package.json")]
-check: (pnpm "check")
+check: (bun "check")
 
 # Format all files with Prettier
 [group("package.json")]
-format: (pnpm "format")
+format: (bun "format")
 
 # Verify formatting without writing changes
 [group("package.json")]
-format-check: (pnpm "format:check")
+format-check: (bun "format:check")
 
 # Lint with ESLint
 [group("package.json")]
-lint: (pnpm "lint")
+lint: (bun "lint")
 
 # Auto-fix lint issues
 [group("package.json")]
-lint-fix: (pnpm "lint:fix")
+lint-fix: (bun "lint:fix")
 
 # Format and auto-fix lint issues
 [group("package.json")]
@@ -89,6 +93,16 @@ ci: install-ci pre-commit check-links
 # Build deployable output without running the CI checks. Temporal runs this
 # independently from `ci-container`, so a check failure does not block publishing.
 publish: install-ci build
+
+# List Joplin note IDs through the desktop Web Clipper API
+[group("host")]
+joplin-list *args:
+    ./scripts/pull-joplin.py list {{ args }}
+
+# Pull configured Joplin notes (dry run unless --no-dry-run is passed)
+[group("host")]
+joplin-pull *args:
+    ./scripts/pull-joplin.py pull {{ args }}
 
 # Bring the devcontainer up (podman via --docker-path)
 [group("host")]

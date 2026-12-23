@@ -1,9 +1,9 @@
 ---
 import PostCard from "@/components/blog/PostCard.astro";
-import type { FeedEntry } from "@/lib/posts";
+import type { PostEntry } from "@/lib/posts";
 
 interface Props {
-  entries: FeedEntry[];
+  entries: PostEntry[];
   emptyMessage?: string;
   showTags?: boolean;
 }
@@ -15,16 +15,14 @@ const {
 } = Astro.props;
 ---
 
-{
-  entries.length > 0 ? (
-    <ol class="post-list" role="list">
-      {entries.map((entry) => (
-        <li>
-          <PostCard {entry} {showTags} />
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <p>{emptyMessage}</p>
-  )
-}
+{entries.length > 0 ? (
+  <ol class="post-list" role="list">
+    {entries.map((entry) => (
+      <li>
+        <PostCard {entry} {showTags} />
+      </li>
+    ))}
+  </ol>
+) : (
+  <p>{emptyMessage}</p>
+)}

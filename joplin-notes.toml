@@ -1,0 +1,10 @@
+# Notes pulled by scripts/pull-joplin.py. Joplin note IDs are not secrets.
+# Paths are resolved relative to the repository root.
+#
+# Find IDs with:
+#   just joplin-list --search "part of the title"
+#
+# Add one table per note:
+# [[notes]]
+# id = "0123456789abcdef0123456789abcdef"
+# path = "src/content/posts/example.md"
