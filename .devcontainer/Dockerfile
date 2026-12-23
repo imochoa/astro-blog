@@ -4,9 +4,7 @@
 # normal container instructions so the image is portable and buildable with any
 # OCI builder (docker or podman).
 #
-# Node 24 is the current LTS and even-numbered (Astro only supports even Node
-# majors). Its bundled Corepack is recent enough to avoid the old pnpm
-# signature-verification bug.
+# Use an even-numbered Node release (Astro only supports even Node majors).
 FROM docker.io/library/node:26-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -44,11 +42,11 @@ ENV PIPX_HOME=/opt/pipx \
 RUN pipx install pre-commit \
     && pre-commit --version
 
-# Enable Corepack. The concrete pnpm version is pinned by package.json's
+# Install Corepack (Node 26 no longer bundles it). pnpm is pinned by package.json's
 # "packageManager" field and fetched on first use. Disable Corepack's prompt:
 # Temporal runs this devcontainer non-interactively.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable
+RUN npm install --global corepack@0.37.0 && corepack enable
 
 # Named volumes mounted here by devcontainer.json inherit writable ownership on
 # first use. They preserve tool caches and shell history across container rebuilds.
