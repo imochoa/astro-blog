@@ -3,20 +3,22 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
-  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.12.0"
   },
+  "trustedDependencies": [
+    "esbuild"
+  ],
   "scripts": {
     "generate:assets": "node scripts/generate-assets.mjs",
     "dev": "astro dev --force",
     "start": "astro dev",
-    "prebuild": "pnpm run generate:assets",
+    "prebuild": "bun run generate:assets",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
-    "format": "prettier --write . && pnpm run sort:json5",
+    "format": "prettier --write . && bun run sort:json5",
     "format:check": "prettier --check .",
     "sort:json5": "node scripts/sort-json5.mjs src",
     "lint": "eslint .",

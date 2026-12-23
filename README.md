@@ -13,7 +13,7 @@ just up          # devcontainer up (podman)
 
 The container is built from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) —
 no devcontainer _features_, everything is a normal container instruction. It ships
-Node 24, pnpm (via Corepack), `just`, and `pre-commit`.
+Node 24, Bun, `just`, and `pre-commit`.
 
 From a local VS Code window, run the **Dev Container: Create or start** task to
 invoke `just up`. Once attached to the container, the other VS Code tasks wrap
@@ -125,7 +125,7 @@ and sitemap discovery links, and `BlogPosting` structured data for posts.
 
 Pagefind builds the search index into `dist/pagefind/` after every production
 build. In development, `astro-pagefind` serves the most recently built index
-from `dist/` through the Astro dev server. Run `pnpm run build` after changing
+from `dist/` through the Astro dev server. Run `bun run build` after changing
 published content when you need to refresh development search results.
 
 ## CI
@@ -159,4 +159,4 @@ Node base image up to date. Point your Renovate app/self-hosted runner at the re
 
 ## Package manager
 
-pnpm, pinned via the `packageManager` field in `package.json` and provided by Corepack.
+Bun, pinned by the `oven/bun` image tag in `.devcontainer/Dockerfile`. Node remains the runtime for Astro and the scripts.
