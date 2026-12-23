@@ -38,23 +38,20 @@ const entries: MediaEntry[] = [...books, ...videos]
     <p class="eyebrow">Person</p>
     <h1>{person.data.name}</h1>
     {person.data.description && <p>{person.data.description}</p>}
-    {person.data.url && (
+    {person.data.url.map((url) => (
       <p>
-        <a href={person.data.url} rel="external">
+        <a href={url} rel="external">
           Visit website →
         </a>
       </p>
-    )}
+    ))}
   </header>
 
   <section class="works" aria-labelledby="works-heading">
     <header class="section-header">
-      <h2 id="works-heading">Books and videos</h2>
+      <h2 id="works-heading">Works and media</h2>
     </header>
-    <MediaList
-      {entries}
-      emptyMessage="No books or videos by this person yet."
-    />
+    <MediaList {entries} emptyMessage="No works or media by this person yet." />
   </section>
 
   <section class="mentioned-in" aria-labelledby="mentioned-in-heading">

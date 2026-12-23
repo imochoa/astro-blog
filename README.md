@@ -13,7 +13,7 @@ just up          # devcontainer up (podman)
 
 The container is built from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) —
 no devcontainer _features_, everything is a normal container instruction. It ships
-Node 24, pnpm (via Corepack), `just`, and `pre-commit`.
+Node 24, Bun, `just`, and `pre-commit`.
 
 From a local VS Code window, run the **Dev Container: Create or start** task to
 invoke `just up`. Once attached to the container, the other VS Code tasks wrap
@@ -51,26 +51,29 @@ socialImage: /social/my-post.png # optional; place the file under public/
 tags:
   - astro
 books:
-  - lazyvim # optional reference to src/content/books.json
+  - lazyvim # optional written reference from src/content/books.json5
 videos:
-  - 20260831-tagging # optional reference to src/content/videos.json
+  - 20260831-tagging # optional reference to src/content/videos.json5
 draft: false
 ---
 ```
 
-Define tags once in `src/content/tags.json`. The build fails if a post
+Define tags once in `src/content/tags.json5`. The build fails if a post
 references a tag that is not defined there. Post-specific assets can live under
 `src/content/posts/assets/` and be imported from MDX with the `@posts/*` alias.
 The blog index uses Astro's built-in pagination, with the page size configured
 in `src/lib/posts.ts`.
 
-Books and videos are reference data rather than posts. Add them to
-`src/content/books.json` or `src/content/videos.json`, then list their IDs in a
-post's `books` or `videos` frontmatter. The build fails if any of those
-references, or a book's or video's people, point to a missing entry. The post
-gets a standard list of the referenced items, and each generated book or video
-page lists the posts that mention it. Author and creator IDs come
-from `src/content/people.json`.
+Written works and videos are reference data rather than posts. Add written
+references to `src/content/books.json5` and videos to
+`src/content/videos.json5`, then list their IDs in a post's `books` or `videos`
+frontmatter. A written reference can set `type` to `article`, `blog-post`,
+`book`, `documentation`, `paper`, `report`, or `website`; entries without a
+`type` default to `book`. The build fails if any of those references, or a
+reference's people, point to a missing entry. The post gets a standard list of
+the referenced items, and each generated reference page lists the posts that
+mention it. Author and creator IDs come from
+`src/content/people.json5`.
 
 Write math with `$...$` or `$$...$$`; it is rendered to local KaTeX HTML and
 MathML during the build. The Sätteri compatibility bridge is explained in
@@ -122,7 +125,7 @@ and sitemap discovery links, and `BlogPosting` structured data for posts.
 
 Pagefind builds the search index into `dist/pagefind/` after every production
 build. In development, `astro-pagefind` serves the most recently built index
-from `dist/` through the Astro dev server. Run `pnpm run build` after changing
+from `dist/` through the Astro dev server. Run `bun run build` after changing
 published content when you need to refresh development search results.
 
 ## CI
@@ -156,4 +159,4 @@ Node base image up to date. Point your Renovate app/self-hosted runner at the re
 
 ## Package manager
 
-pnpm, pinned via the `packageManager` field in `package.json` and provided by Corepack.
+Bun, pinned by the `oven/bun` image tag in `.devcontainer/Dockerfile`. Node remains the runtime for Astro and the scripts.

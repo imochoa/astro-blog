@@ -5,6 +5,8 @@
 # OCI builder (docker or podman).
 #
 # Use an even-numbered Node release (Astro only supports even Node majors).
+# Node stays the runtime for Astro and the scripts; Bun is the package
+# manager and script runner.
 FROM docker.io/library/node:26-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -42,11 +44,10 @@ ENV PIPX_HOME=/opt/pipx \
 RUN pipx install pre-commit \
     && pre-commit --version
 
-# Install Corepack (Node 26 no longer bundles it). pnpm is pinned by package.json's
-# "packageManager" field and fetched on first use. Disable Corepack's prompt:
-# Temporal runs this devcontainer non-interactively.
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN npm install --global corepack@0.37.0 && corepack enable
+# Bun — package manager and script runner, copied from the official image.
+COPY --from=docker.io/oven/bun:1.4.4 /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s bun /usr/local/bin/bunx \
+    && bun --version
 
 # Named volumes mounted here by devcontainer.json inherit writable ownership on
 # first use. They preserve tool caches and shell history across container rebuilds.
@@ -58,8 +59,7 @@ RUN mkdir -p /home/node/.cache /commandhistory \
 # devcontainer.json) this makes bind-mounted files owned by the host user.
 USER node
 
-# Keep the pnpm store and global bin in the node user's home.
-ENV PNPM_HOME=/home/node/.local/share/pnpm \
-    PATH=/home/node/.local/share/pnpm:$PATH
+# Keep Bun's package cache in the named cache volume so it survives rebuilds.
+ENV BUN_INSTALL_CACHE_DIR=/home/node/.cache/bun
 
 WORKDIR /workspace

@@ -2,20 +2,20 @@
 node_modules/
 # pnpm's content-addressable store (kept in-workspace so it shares a filesystem
 # with node_modules for hardlinking under the bind-mounted devcontainer)
-.pnpm-store/
+\.pnpm-store/
 
 # build output
 dist/
-.astro/
-.output/
+\.astro/
+\.output/
 
 # local reference checkouts and archives
 astro-course-files/
 organizethis/
 
 # environment
-.env
-.env.*
+\.env
+\.env\.*
 !.env.example
 
 # logs
@@ -24,4 +24,6 @@ npm-debug.log*
 pnpm-debug.log*
 
 # editor / OS
-.DS_Store
+\.DS_Store
+
+\.ruff_cache
