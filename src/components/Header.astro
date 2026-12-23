@@ -3,29 +3,46 @@ import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 import Favicon from "@/assets/favicon.svg";
 import { SITE } from "@/site-data";
 
-const links = [
-  { href: "/", label: "Home" },
+interface NavigationLink {
+  href: string;
+  label: string;
+  activePrefixes?: string[];
+}
+
+const links: NavigationLink[] = [
   { href: "/contact/", label: "Contact" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/tags/", label: "Tags" },
+  {
+    href: "/tags/",
+    label: "Tags",
+    activePrefixes: ["/tags/", "/people/", "/books/", "/videos/"],
+  },
 ];
 
 const pathname = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" ? pathname === href : pathname.startsWith(href);
+const isActive = ({ href, activePrefixes = [href] }: NavigationLink) =>
+  activePrefixes.some((prefix) =>
+    prefix === "/" ? pathname === prefix : pathname.startsWith(prefix),
+  );
 ---
 
 <header class="site-header">
   <nav class="container" aria-label="Primary navigation">
-    <a class="site-name" href="/">
+    <a
+      class="site-name"
+      href="/"
+      aria-current={pathname === "/" ? "page" : undefined}
+    >
       <Favicon class="site-logo" aria-hidden="true" focusable="false" />
       <span>{SITE.title}</span>
     </a>
     <ul role="list">
-      {links.map(({ href, label }) => (
+      {links.map((link) => (
         <li>
-          <a href={href} aria-current={isActive(href) ? "page" : undefined}>
-            {label}
+          <a
+            href={link.href}
+            aria-current={isActive(link) ? "page" : undefined}
+          >
+            {link.label}
           </a>
         </li>
       ))}

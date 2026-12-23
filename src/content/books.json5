@@ -1,0 +1,18 @@
+// Keys are stable written-reference IDs used in post frontmatter.
+// Types: article, blog-post, book, documentation, paper, report, or website.
+// Omit type to default to book.
+{
+  "dusty-phillips-lazyvim": {
+    title: "LazyVim for Ambitious Developers",
+    description: "A practical guide to using and extending LazyVim.",
+    authors: ["dusty-phillips"],
+    readAt: "2026-02-23",
+  },
+  "knezevic-nix-hm": {
+    title: "Setting up zsh completions for tools installed via home-manager",
+    authors: ["nikola-knezevic"],
+    type: "blog-post",
+    url: "https://knezevic.ch/posts/zsh-completion-for-tools-installed-via-home-manager/",
+    readAt: "2026-02-23",
+  },
+}

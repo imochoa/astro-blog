@@ -1,0 +1,33 @@
+// Keys are stable person IDs referenced by books, videos, and posts.
+{
+  "alex-kessler": {
+    name: "Alex Kessler",
+    description: "",
+    url: ["https://www.youtube.com/@HealthyHomeGuide"],
+  },
+  "dusty-phillips": {
+    name: "Dusty Phillips",
+    description: "Software developer and author writing about programming tools and practices.",
+    url: [],
+  },
+  "karl-voit": {
+    name: "Karl Voit",
+    description: "Researcher and writer focused on personal information management.",
+    url: ["https://karl-voit.at/", "https://github.com/novoid"],
+  },
+  "martin-wimpress": {
+    name: "Martin Wimpress",
+    description: "Linux developer and co-founder of the Ubuntu MATE project.",
+    url: ["https://wimpysworld.com/", "https://github.com/flexiondotorg"],
+  },
+  "nikola-knezevic": {
+    name: "Nikola Knežević",
+    description: "",
+    url: ["https://knezevic.ch/"],
+  },
+  "ryan-hileman": {
+    name: "Ryan Hileman",
+    description: "lunixbochs, talon voice",
+    url: ["https://talonvoice.com/", "https://github.com/lunixbochs"],
+  },
+}

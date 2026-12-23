@@ -19,9 +19,9 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const title = `Blog – Page ${page.currentPage}`;
+const title = `Posts – Page ${page.currentPage}`;
 const previousPage =
-  page.currentPage === 2 ? "/blog/" : `/blog/page/${page.currentPage - 1}/`;
+  page.currentPage === 2 ? "/" : `/blog/page/${page.currentPage - 1}/`;
 const nextPage =
   page.currentPage < page.lastPage
     ? `/blog/page/${page.currentPage + 1}/`
@@ -36,7 +36,7 @@ const nextPage =
 >
   <header class="page-header">
     <p class="eyebrow">Posts</p>
-    <h1>Blog</h1>
+    <h1>Posts</h1>
     <p>Notes and ideas, newest first. Page {page.currentPage}.</p>
   </header>
 

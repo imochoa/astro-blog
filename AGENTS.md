@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This repository contains a statically built Astro 7 blog with MDX content collections. Sätteri processes Markdown, KaTeX renders math at build time, Pagefind provides client-side search, and Svelte is available for interactive islands. Development and CI run in the devcontainer so Node, pnpm, `just`, and `pre-commit` versions stay consistent.
+This repository contains a statically built Astro 7 blog with MDX content collections. Sätteri processes Markdown, KaTeX renders math at build time, Pagefind provides client-side search, and Svelte is available for interactive islands. Development and CI run in the devcontainer so Node, Bun, `just`, and `pre-commit` versions stay consistent.
 
 - Astro source: `src/`
 - File-based routes: `src/pages/`
@@ -14,7 +14,7 @@ This repository contains a statically built Astro 7 blog with MDX content collec
 - Shared data helpers: `src/lib/`
 - Browser WebAssembly modules and declarations: `src/wasm/`
 - MDX posts: `src/content/posts/`
-- Tag definitions: `src/content/tags.json`
+- Tag definitions: `src/content/tags.json5`
 - Collection schemas and loaders: `src/content.config.ts`
 - Global styles: `src/styles/`
 - Unprocessed public assets: `public/`
@@ -40,7 +40,7 @@ Then run commands inside the container. The dev server is available at <http://l
 just dev
 ```
 
-The container uses Node 24 and the pnpm version pinned in `package.json`. Use pnpm rather than npm or Yarn. When dependencies change, commit both `package.json` and `pnpm-lock.yaml`. Keep `pnpm-workspace.yaml` build-script allowances explicit.
+The container uses Node 24 as the runtime and the Bun version pinned in `.devcontainer/Dockerfile` as the package manager and script runner. Use Bun rather than npm, pnpm, or Yarn. When dependencies change, commit both `package.json` and `bun.lock`. Keep the `trustedDependencies` build-script allowances in `package.json` explicit.
 
 The dev server serves the latest Pagefind index from `dist/pagefind/`. Search results do not update on each content edit; run `just build` when the development index needs to be refreshed.
 
@@ -71,7 +71,7 @@ If operating from the host rather than an interactive container, use `just ci-co
 - Use collection entry IDs for blog and tag route parameters; add a separate slug only when the public URL must differ from the entry ID.
 - Use Astro's `paginate()` API for blog archive pagination. Keep page one at `/blog/` and later pages under `/blog/page/<number>/`.
 - Reuse `components/blog/PostList.astro` and `components/blog/PostCard.astro` for post summaries, `components/ui/FormattedDate.astro` for displayed dates, and `components/blog/PostNavigation.astro` for chronological article links instead of duplicating their markup.
-- Keep post frontmatter compatible with the `posts` schema. Define every referenced tag in `src/content/tags.json`. Drafts are visible in development and excluded from production routes, RSS, sitemap, and search.
+- Keep post frontmatter compatible with the `posts` schema. Define every referenced tag in `src/content/tags.json5`. Drafts are visible in development and excluded from production routes, RSS, sitemap, and search.
 - Use `socialImage` for a post-specific public image; otherwise the shared 1200×630 image under `public/social/` is used.
 - Keep site-wide foundations in `src/styles/global.css` and colocate component-specific styles in scoped Astro `<style>` blocks.
 - Keep `data-pagefind-body` on post articles so search indexes published post content instead of site chrome. Mark embedded third-party widgets with `data-pagefind-ignore`. Never edit `dist/pagefind/` by hand.

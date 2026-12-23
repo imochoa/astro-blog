@@ -4,6 +4,6 @@ node_modules
 **/node_modules
 .pnpm-store
 **/.pnpm-store
-pnpm-lock.yaml
+bun.lock
 justfile
 public/embeds/lvgl

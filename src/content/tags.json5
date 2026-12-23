@@ -1,0 +1,98 @@
+// Keys are stable tag IDs referenced by post frontmatter.
+{
+  android: {
+    name: "Android",
+  },
+  asciinema: {
+    name: "asciinema",
+    description: "Terminal session recording, playback, and web embeds.",
+  },
+  astro: {
+    name: "Astro",
+    description: "Building static sites with Astro.",
+  },
+  book: {
+    name: "Book",
+    description: "Books I have read and notes about them.",
+  },
+  diy: {
+    name: "DIY",
+    description: "Hands-on projects, repairs, and things built from scratch.",
+  },
+  hoppscotch: {
+    name: "Hoppscotch",
+    description: "API requests, testing, and embeddable request examples.",
+  },
+  keyboards: {
+    name: "Keyboards",
+    description: "(not digital pianos)",
+  },
+  life: {
+    name: "Life",
+    description: "General lifestyle topics",
+  },
+  lvgl: {
+    name: "LVGL",
+    description: "Embedded user interfaces, display simulators, and browser previews.",
+  },
+  marimo: {
+    name: "marimo",
+    description: "Reactive Python notebooks and browser-based notebook examples.",
+  },
+  math: {
+    name: "Math",
+    description: "Mathematical concepts, notation, and examples.",
+  },
+  neovim: {
+    name: "Neovim",
+    description: "A pretty cool terminal editor.",
+  },
+  nix: {
+    name: "Nix",
+    description: "Nix language, package management, and reproducible environments.",
+  },
+  nomenclature: {
+    name: "Nomenclature",
+    description: "I used to be a stickler for definitions",
+  },
+  physics: {
+    name: "Physics",
+    description: "Physics simulations and the code behind them.",
+  },
+  plantuml: {
+    name: "PlantUML",
+    description: "Text-based diagrams rendered during the static build.",
+  },
+  reviews: {
+    name: "Reviews",
+    description: "Terminal session recording, playback, and web embeds.",
+  },
+  rust: {
+    name: "Rust",
+    description: "The Rust programming language and its ecosystem.",
+  },
+  shoutouts: {
+    name: "Shout Outs",
+    description: "Useful things from others",
+  },
+  software: {
+    name: "Software",
+    description: "Software development, tools, and engineering practices.",
+  },
+  talon: {
+    name: "TalonVoice",
+    description: "Terminal session recording, playback, and web embeds.",
+  },
+  threejs: {
+    name: "Three.js",
+    description: "3D graphics and interactive browser scenes with Three.js.",
+  },
+  video: {
+    name: "Video",
+    description: "Videos I have watched and notes about them.",
+  },
+  webassembly: {
+    name: "WASM",
+    description: "Running compiled code in the browser with WebAssembly.",
+  },
+}
