@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This repository contains a statically built Astro 7 blog with MDX content collections. Sätteri processes Markdown, KaTeX renders math at build time, Pagefind provides client-side search, and Svelte is available for interactive islands. Development and CI run in the devcontainer so Node, pnpm, `just`, and `pre-commit` versions stay consistent.
+This repository contains a statically built Astro 7 blog with MDX content collections. Sätteri processes Markdown, KaTeX renders math at build time, Pagefind provides client-side search, and Svelte is available for interactive islands. Development and CI run in the devcontainer so Node, Bun, `just`, and `pre-commit` versions stay consistent.
 
 - Astro source: `src/`
 - File-based routes: `src/pages/`
@@ -40,7 +40,7 @@ Then run commands inside the container. The dev server is available at <http://l
 just dev
 ```
 
-The container uses Node 24 and the pnpm version pinned in `package.json`. Use pnpm rather than npm or Yarn. When dependencies change, commit both `package.json` and `pnpm-lock.yaml`. Keep `pnpm-workspace.yaml` build-script allowances explicit.
+The container uses Node 24 as the runtime and the Bun version pinned in `.devcontainer/Dockerfile` as the package manager and script runner. Use Bun rather than npm, pnpm, or Yarn. When dependencies change, commit both `package.json` and `bun.lock`. Keep the `trustedDependencies` build-script allowances in `package.json` explicit.
 
 The dev server serves the latest Pagefind index from `dist/pagefind/`. Search results do not update on each content edit; run `just build` when the development index needs to be refreshed.
 
