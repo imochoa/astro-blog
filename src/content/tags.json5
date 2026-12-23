@@ -1,5 +1,8 @@
 // Keys are stable tag IDs referenced by post frontmatter.
 {
+  android: {
+    name: "Android",
+  },
   asciinema: {
     name: "asciinema",
     description: "Terminal session recording, playback, and web embeds.",
@@ -67,6 +70,10 @@
   rust: {
     name: "Rust",
     description: "The Rust programming language and its ecosystem.",
+  },
+  shoutouts: {
+    name: "Shout Outs",
+    description: "Useful things from others",
   },
   software: {
     name: "Software",

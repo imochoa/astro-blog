@@ -24,4 +24,9 @@
     description: "",
     url: ["https://knezevic.ch/"],
   },
+  "ryan-hileman": {
+    name: "Ryan Hileman",
+    description: "lunixbochs, talon voice",
+    url: ["https://talonvoice.com/"],
+  },
 }
