@@ -3,3 +3,7 @@
 # a map of dependency name -> whether its build scripts may run.
 allowBuilds:
   esbuild: true
+
+# astro2tsx's emnapi 1.x core requires a matching 1.x runtime.
+overrides:
+  "@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime": 1.11.3
