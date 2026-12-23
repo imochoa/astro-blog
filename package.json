@@ -16,8 +16,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
-    "format": "prettier --write .",
+    "format": "prettier --write . && pnpm run sort:json5",
     "format:check": "prettier --check .",
+    "sort:json5": "node scripts/sort-json5.mjs src",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
