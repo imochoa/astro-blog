@@ -5,12 +5,11 @@ interface Props {
 }
 
 const { currentPage, totalPages } = Astro.props;
-const pageURL = (page: number) =>
-  page === 1 ? "/blog/" : `/blog/page/${page}/`;
+const pageURL = (page: number) => (page === 1 ? "/" : `/blog/page/${page}/`);
 ---
 
 {totalPages > 1 && (
-  <nav class="pagination" aria-label="Blog pages">
+  <nav class="pagination" aria-label="Post archive pages">
     <a
       class:list={["pagination-step", { disabled: currentPage === 1 }]}
       href={currentPage > 1 ? pageURL(currentPage - 1) : undefined}

@@ -164,8 +164,8 @@ address if the Nginx port is ever exposed.
 Build before replacing the served directory:
 
 ```sh
-pnpm run build
-pnpm run check:links
+bun run build
+bun run check:links
 ```
 
 After changing Nginx configuration, test and reload it inside the container:

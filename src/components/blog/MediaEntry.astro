@@ -4,6 +4,10 @@ import BasicLayout from "@/layouts/BasicLayout.astro";
 import PostList from "@/components/blog/PostList.astro";
 import FormattedDate from "@/ui/FormattedDate.astro";
 import { getPostsMentioning } from "@/lib/posts";
+import {
+  getReferenceLinkLabel,
+  getReferenceTypeLabel,
+} from "@/lib/reference-types";
 
 type MediaEntry = CollectionEntry<"books"> | CollectionEntry<"videos">;
 
@@ -12,27 +16,34 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const isBook = entry.collection === "books";
-const people = isBook
+const isWrittenReference = entry.collection === "books";
+const typeLabel = isWrittenReference
+  ? getReferenceTypeLabel(entry.data.type)
+  : "Video";
+const people = isWrittenReference
   ? await Promise.all(entry.data.authors.map((author) => getEntry(author)))
   : await Promise.all(entry.data.creators.map((creator) => getEntry(creator)));
 const mentionedIn = await getPostsMentioning(entry);
 const externalURL = entry.data.url;
-const externalLabel = isBook ? "View book details" : "Watch video";
-const personalDate = isBook ? entry.data.readAt : entry.data.watchedAt;
+const externalLabel = isWrittenReference
+  ? getReferenceLinkLabel(entry.data.type)
+  : "Watch video";
+const personalDate = isWrittenReference
+  ? entry.data.readAt
+  : entry.data.watchedAt;
 ---
 
 <BasicLayout title={entry.data.title} description={entry.data.description}>
   <article class="media-entry">
     <header class="page-header">
-      <p class="eyebrow">{isBook ? "Book" : "Video"}</p>
+      <p class="eyebrow">{typeLabel}</p>
       <h1>{entry.data.title}</h1>
       <p>{entry.data.description}</p>
     </header>
 
     <dl class="media-details">
       <div>
-        <dt>{isBook ? "Authors" : "Creators"}</dt>
+        <dt>{isWrittenReference ? "Authors" : "Creators"}</dt>
         <dd>
           <ul class="people-list" role="list">
             {people.map(
@@ -56,19 +67,19 @@ const personalDate = isBook ? entry.data.readAt : entry.data.watchedAt;
       )}
       {personalDate && (
         <div>
-          <dt>{isBook ? "Read" : "Watched"}</dt>
+          <dt>{isWrittenReference ? "Read" : "Watched"}</dt>
           <dd>
             <FormattedDate date={personalDate} />
           </dd>
         </div>
       )}
-      {isBook && entry.data.isbn && (
+      {isWrittenReference && entry.data.type === "book" && entry.data.isbn && (
         <div>
           <dt>ISBN</dt>
           <dd>{entry.data.isbn}</dd>
         </div>
       )}
-      {!isBook && entry.data.duration && (
+      {!isWrittenReference && entry.data.duration && (
         <div>
           <dt>Duration</dt>
           <dd>{entry.data.duration}</dd>
@@ -88,7 +99,7 @@ const personalDate = isBook ? entry.data.readAt : entry.data.watchedAt;
   <section class="mentioned-in" aria-labelledby="mentioned-in-heading">
     <header class="section-header">
       <h2 id="mentioned-in-heading">Mentioned in</h2>
-      <p>Posts that reference this {isBook ? "book" : "video"}.</p>
+      <p>Posts that reference this {typeLabel.toLocaleLowerCase()}.</p>
     </header>
     <PostList
       entries={mentionedIn}
