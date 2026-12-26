@@ -45,7 +45,7 @@ RUN pipx install pre-commit \
     && pre-commit --version
 
 # Bun — package manager and script runner, copied from the official image.
-COPY --from=docker.io/oven/bun:1.4.4 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=docker.io/oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s bun /usr/local/bin/bunx \
     && bun --version
 
