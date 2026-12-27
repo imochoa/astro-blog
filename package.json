@@ -13,7 +13,6 @@
     "generate:assets": "node scripts/generate-assets.mjs",
     "dev": "astro dev --force",
     "start": "astro dev",
-    "prebuild": "bun run generate:assets",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

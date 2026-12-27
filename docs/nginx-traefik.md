@@ -47,8 +47,9 @@ server {
     charset utf-8;
     etag on;
 
-    # Keep the app-specific policy here. Put HSTS and other global TLS headers
-    # in Traefik so they are applied consistently across public services.
+    # Traefik sets no HSTS on this deployment, so Nginx sends it. Without
+    # includeSubDomains or preload it covers only the hosts served here.
+    add_header Strict-Transport-Security "max-age=31536000" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), geolocation=(), microphone=()" always;

@@ -33,9 +33,24 @@ RUN apt-get update \
 
 ENV PLANTUML_JAR=/opt/plantuml/plantuml.jar
 
-# just — task runner. Installed from the official release script, system-wide.
-RUN curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
-    | bash -s -- --to /usr/local/bin \
+# just — task runner. A pinned release archive checked against its SHA-256,
+# not the unpinned install script. Update the version and both sums together
+# from the release's SHA256SUMS file.
+ARG JUST_VERSION=1.60.0
+ARG JUST_SHA256_X86_64=c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131
+ARG JUST_SHA256_AARCH64=0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca
+RUN arch="$(uname -m)" \
+    && case "${arch}" in \
+        x86_64) sha="${JUST_SHA256_X86_64}" ;; \
+        aarch64) sha="${JUST_SHA256_AARCH64}" ;; \
+        *) echo "No pinned just build for ${arch}" >&2; exit 1 ;; \
+    esac \
+    && curl --proto '=https' --tlsv1.2 -fsSL \
+        "https://github.com/casey/just/releases/download/${JUST_VERSION}/just-${JUST_VERSION}-${arch}-unknown-linux-musl.tar.gz" \
+        -o /tmp/just.tar.gz \
+    && echo "${sha}  /tmp/just.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/just.tar.gz -C /usr/local/bin just \
+    && rm /tmp/just.tar.gz \
     && just --version
 
 # pre-commit — installed globally via pipx so it is on PATH for every user.

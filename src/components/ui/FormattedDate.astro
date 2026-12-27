@@ -9,6 +9,8 @@ const formattedDate = date.toLocaleDateString("en", {
   year: "numeric",
   month: "long",
   day: "numeric",
+  // Frontmatter dates are UTC midnight; local time would shift them a day.
+  timeZone: "UTC",
 });
 ---
 

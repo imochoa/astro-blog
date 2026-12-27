@@ -1,15 +1,13 @@
 ---
-import { getEntry, type CollectionEntry } from "astro:content";
 import BasicLayout from "@/layouts/BasicLayout.astro";
 import PostList from "@/components/blog/PostList.astro";
 import FormattedDate from "@/ui/FormattedDate.astro";
-import { getPostsMentioning } from "@/lib/posts";
 import {
-  getReferenceLinkLabel,
-  getReferenceTypeLabel,
-} from "@/lib/reference-types";
-
-type MediaEntry = CollectionEntry<"books"> | CollectionEntry<"videos">;
+  getMediaCredits,
+  getPostsMentioning,
+  type MediaEntry,
+} from "@/lib/posts";
+import { getReferenceLinkLabel } from "@/lib/reference-types";
 
 interface Props {
   entry: MediaEntry;
@@ -17,12 +15,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const isWrittenReference = entry.collection === "books";
-const typeLabel = isWrittenReference
-  ? getReferenceTypeLabel(entry.data.type)
-  : "Video";
-const people = isWrittenReference
-  ? await Promise.all(entry.data.authors.map((author) => getEntry(author)))
-  : await Promise.all(entry.data.creators.map((creator) => getEntry(creator)));
+const { typeLabel, people } = await getMediaCredits(entry);
 const mentionedIn = await getPostsMentioning(entry);
 const externalURL = entry.data.url;
 const externalLabel = isWrittenReference
@@ -46,14 +39,11 @@ const personalDate = isWrittenReference
         <dt>{isWrittenReference ? "Authors" : "Creators"}</dt>
         <dd>
           <ul class="people-list" role="list">
-            {people.map(
-              (person) =>
-                person && (
-                  <li>
-                    <a href={`/people/${person.id}/`}>{person.data.name}</a>
-                  </li>
-                ),
-            )}
+            {people.map((person) => (
+              <li>
+                <a href={`/people/${person.id}/`}>{person.data.name}</a>
+              </li>
+            ))}
           </ul>
         </dd>
       </div>

@@ -9,7 +9,7 @@
   let { textureUrl }: Props = $props();
   let container: HTMLDivElement;
   let canvas: HTMLCanvasElement;
-  let errorMessage = "";
+  let errorMessage = $state("");
 
   onMount(() => {
     const scene = new THREE.Scene();

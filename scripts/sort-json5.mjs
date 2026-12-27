@@ -2,6 +2,7 @@ import console from "node:console";
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { isDeepStrictEqual } from "node:util";
 import JSON5 from "json5";
 import prettier from "prettier";
 
@@ -204,6 +205,10 @@ async function sortFile(file) {
   });
 
   if (formatted === source) return;
+  // Sorting may only reorder entries. Refuse to write if any value changed.
+  if (!isDeepStrictEqual(JSON5.parse(formatted), JSON5.parse(source))) {
+    throw new Error(`${file}: sorting would change the data, not written`);
+  }
   await writeFile(file, formatted);
   console.log(`Sorted ${file}`);
 }

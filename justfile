@@ -28,16 +28,13 @@ list-npm:
 
 # Get list with...
 # jq ".scripts | keys" < package.json
-[arg("cmd", pattern="start|build|check|check:links|dev|format|format:check|generate:assets|lint|lint:fix|prebuild|preview", help="What bun package.json command to run")]
+[arg("cmd", pattern="start|build|check|check:links|dev|format|format:check|generate:assets|lint|lint:fix|preview", help="What bun package.json command to run")]
 bun cmd:
     bun run {{ cmd }}
 
 # Start the Astro dev server on http://localhost:4321
 [group("package.json")]
 dev: (bun "dev")
-
-[group("package.json")]
-prebuild: (bun "prebuild")
 
 # Production build
 [group("package.json")]

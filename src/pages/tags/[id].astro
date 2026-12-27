@@ -2,25 +2,31 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import PostList from "@/components/blog/PostList.astro";
 import BasicLayout from "@/layouts/BasicLayout.astro";
-import { getPosts } from "@/lib/posts";
+import { getPosts, type PostEntry } from "@/lib/posts";
 
 export async function getStaticPaths() {
-  const tags = await getCollection("tags");
+  const [tags, allPosts] = await Promise.all([
+    getCollection("tags"),
+    getPosts(),
+  ]);
 
-  return tags.map((tag) => ({
-    params: { id: tag.id },
-    props: { tag },
-  }));
+  // Only tags with a visible post get a page, like the tag index.
+  return tags.flatMap((tag) => {
+    const posts = allPosts.filter((post) =>
+      post.data.tags.some((postTag) => postTag.id === tag.id),
+    );
+    return posts.length > 0
+      ? [{ params: { id: tag.id }, props: { tag, posts } }]
+      : [];
+  });
 }
 
 interface Props {
   tag: CollectionEntry<"tags">;
+  posts: PostEntry[];
 }
 
-const { tag } = Astro.props;
-const posts = (await getPosts()).filter((post) =>
-  post.data.tags.some((postTag) => postTag.id === tag.id),
-);
+const { tag, posts } = Astro.props;
 ---
 
 <BasicLayout
@@ -33,5 +39,5 @@ const posts = (await getPosts()).filter((post) =>
     {tag.data.description && <p>{tag.data.description}</p>}
   </header>
 
-  <PostList entries={posts} emptyMessage="No posts with this tag yet." />
+  <PostList entries={posts} />
 </BasicLayout>

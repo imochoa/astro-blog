@@ -47,7 +47,11 @@ export default defineConfig({
     mdx(),
     svelte(),
     sitemap({
-      filter: (page) => !/^\/404(?:\/|\.html)?$/.test(new URL(page).pathname),
+      // Leave out the error page and the two redirect stubs.
+      filter: (page) =>
+        !/^\/(?:404(?:\/|\.html)?|blog\/?|references\/?)$/.test(
+          new URL(page).pathname,
+        ),
     }),
     pagefind(),
   ],

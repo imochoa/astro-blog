@@ -79,12 +79,12 @@ function createSocialImageSvg(favicon, includeText = true) {
         .slice(0, 2)
         .map(
           (line, index) =>
-            `  <text x="128" y="${422 + index * 46}" fill="#a7b3af" font-family="Inter, sans-serif" font-size="34">${escapeXml(line)}</text>`,
+            `  <text x="128" y="${422 + index * 46}" fill="#a9afba" font-family="Inter, sans-serif" font-size="34">${escapeXml(line)}</text>`,
         )
         .join("\n")
     : "";
   const title = includeText
-    ? `  <text x="128" y="350" fill="#e7eeeb" font-family="Inter, sans-serif" font-size="76" font-weight="700">${escapeXml(SITE.title)}</text>`
+    ? `  <text x="128" y="350" fill="#f1ecdf" font-family="Inter, sans-serif" font-size="76" font-weight="700">${escapeXml(SITE.title)}</text>`
     : "";
 
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
@@ -93,8 +93,8 @@ function createSocialImageSvg(favicon, includeText = true) {
       <rect x="128" y="136" width="112" height="112" rx="25" />
     </clipPath>
   </defs>
-  <rect width="1200" height="630" fill="#111714" />
-  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#19211e" stroke="#33413c" stroke-width="4" />
+  <rect width="1200" height="630" fill="#101725" />
+  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#182235" stroke="#303b50" stroke-width="4" />
   <rect x="128" y="136" width="112" height="112" rx="25" fill="#f8f6f0" />
   <image x="128" y="136" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#logo-clip)" href="data:image/svg+xml;base64,${encodedFavicon}" />
 ${title}
@@ -121,8 +121,8 @@ async function createTextLayer(text, font, fontfile, color) {
 async function createSocialImagePng(favicon) {
   const description = wrapWords(SITE.description, 54).slice(0, 2).join("\n");
   const [titleLayer, descriptionLayer] = await Promise.all([
-    createTextLayer(SITE.title, "Inter Bold 76", socialFonts.bold, "#e7eeeb"),
-    createTextLayer(description, "Inter 34", socialFonts.regular, "#a7b3af"),
+    createTextLayer(SITE.title, "Inter Bold 76", socialFonts.bold, "#f1ecdf"),
+    createTextLayer(description, "Inter 34", socialFonts.regular, "#a9afba"),
   ]);
 
   return sharp(createSocialImageSvg(favicon, false))
@@ -145,8 +145,8 @@ function createWebManifest() {
         start_url: "/",
         scope: "/",
         display: "standalone",
-        background_color: "#f6f8f7",
-        theme_color: "#36665a",
+        background_color: "#f5f1e9",
+        theme_color: "#f5f1e9",
         icons: [
           {
             src: "/icons/icon-192.png",

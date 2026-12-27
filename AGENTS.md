@@ -69,10 +69,11 @@ If operating from the host rather than an interactive container, use `just ci-co
 - Keep most components server-rendered. Use Svelte and a `client:*` directive only for interactive islands; prefer `client:visible` for expensive scenes below the fold.
 - Dispose browser resources, observers, and animation frames when interactive components are destroyed.
 - Use collection entry IDs for blog and tag route parameters; add a separate slug only when the public URL must differ from the entry ID.
-- Use Astro's `paginate()` API for blog archive pagination. Keep page one at `/blog/` and later pages under `/blog/page/<number>/`.
+- Use Astro's `paginate()` API for blog archive pagination. Page one is the home page `/` (`/blog/` redirects there); keep later pages under `/blog/page/<number>/`.
 - Reuse `components/blog/PostList.astro` and `components/blog/PostCard.astro` for post summaries, `components/ui/FormattedDate.astro` for displayed dates, and `components/blog/PostNavigation.astro` for chronological article links instead of duplicating their markup.
 - Keep post frontmatter compatible with the `posts` schema. Define every referenced tag in `src/content/tags.json5`. Drafts are visible in development and excluded from production routes, RSS, sitemap, and search.
 - Use `socialImage` for a post-specific public image; otherwise the shared 1200×630 image under `public/social/` is used.
+- `public/icons/`, `public/social/default-og.*`, and `public/site.webmanifest` are generated and committed. The build does not regenerate them: after changing `src/assets/favicon.svg` or `src/site-data.ts`, run `just bun generate:assets` in the devcontainer and commit the result.
 - Keep site-wide foundations in `src/styles/global.css` and colocate component-specific styles in scoped Astro `<style>` blocks.
 - Keep `data-pagefind-body` on post articles so search indexes published post content instead of site chrome. Mark embedded third-party widgets with `data-pagefind-ignore`. Never edit `dist/pagefind/` by hand.
 - Preserve the light/dark theme through the semantic color variables in `src/styles/global.css`; do not add component colors that only work in one theme. Shiki is configured with paired light and dark themes.
@@ -89,7 +90,7 @@ If operating from the host rather than an interactive container, use `just ci-co
 
 ## Deployment
 
-Production is static output served by Nginx behind Traefik. Traefik owns public HTTPS, redirects, certificates, and global TLS headers; Nginx listens only on the internal container network. Follow `docs/nginx-traefik.md` for clean routes, cache policy, the custom 404 page, CSP, and the WebAssembly MIME type. The CSP must continue to allow `https://hopp.sh` and `https://marimo.app` in `frame-src` while their embeds are published; keep `'self'` there for local notebook exports.
+Production is static output served by Nginx behind Traefik. Traefik owns public HTTPS, redirects, and certificates; Nginx listens only on the internal container network and sends the response headers, including HSTS. Follow `docs/nginx-traefik.md` for clean routes, cache policy, the custom 404 page, CSP, and the WebAssembly MIME type. The CSP must continue to allow `https://hopp.sh` and `https://marimo.app` in `frame-src` while their embeds are published; keep `'self'` there for local notebook exports.
 
 ## Validation
 
