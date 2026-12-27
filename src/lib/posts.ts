@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getReferenceTypeLabel } from "./reference-types";
 
 export const POSTS_PER_PAGE = 6;
 
@@ -81,6 +82,23 @@ export async function getPosts(
 
 export function getMediaPath(entry: MediaEntry): string {
   return `/${entry.collection}/${entry.id}/`;
+}
+
+/** Type label and credited people, shared by the media card and media page. */
+export async function getMediaCredits(entry: MediaEntry) {
+  const isWrittenReference = entry.collection === "books";
+  const people = await Promise.all(
+    (isWrittenReference ? entry.data.authors : entry.data.creators).map(
+      (person) => getEntry(person),
+    ),
+  );
+
+  return {
+    typeLabel: isWrittenReference
+      ? getReferenceTypeLabel(entry.data.type)
+      : "Video",
+    people: people.filter((person) => person !== undefined),
+  };
 }
 
 export async function getPostsMentioningPerson(

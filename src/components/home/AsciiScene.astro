@@ -36,6 +36,7 @@
     let nextDelta = 0;
     let animationFrame = 0;
     let previousTime = 0;
+    let visible = false;
 
     art.textContent = initialFrame;
 
@@ -76,7 +77,7 @@
     };
 
     const start = () => {
-      if (animationFrame === 0 && !motionPreference.matches) {
+      if (animationFrame === 0 && visible && !motionPreference.matches) {
         previousTime = performance.now();
         animationFrame = window.requestAnimationFrame(animate);
       }
@@ -93,7 +94,12 @@
     motionPreference.addEventListener("change", updateMotion);
     window.addEventListener("pagehide", stop);
     window.addEventListener("pageshow", start);
-    start();
+    // Redrawing 25 times a second is wasted work once the art is off screen.
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    }).observe(art);
   }
 </script>
 

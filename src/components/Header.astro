@@ -32,7 +32,7 @@ const isActive = ({ href, activePrefixes = [href] }: NavigationLink) =>
       href="/"
       aria-current={pathname === "/" ? "page" : undefined}
     >
-      <Favicon class="site-logo" aria-hidden="true" focusable="false" />
+      <img class="site-logo" src={Favicon.src} alt="" width="38" height="38" />
       <span>{SITE.title}</span>
     </a>
     <ul role="list">

@@ -1,27 +1,16 @@
 ---
-import { getEntry } from "astro:content";
-import { getMediaPath, type MediaEntry } from "@/lib/posts";
-import { getReferenceTypeLabel } from "@/lib/reference-types";
+import { getMediaCredits, getMediaPath, type MediaEntry } from "@/lib/posts";
 
 interface Props {
   entry: MediaEntry;
 }
 
 const { entry } = Astro.props;
-const isWrittenReference = entry.collection === "books";
-const typeLabel = isWrittenReference
-  ? getReferenceTypeLabel(entry.data.type)
-  : "Video";
-const people = isWrittenReference
-  ? await Promise.all(entry.data.authors.map((author) => getEntry(author)))
-  : await Promise.all(entry.data.creators.map((creator) => getEntry(creator)));
-const peopleNames = people.flatMap((person) =>
-  person ? [person.data.name] : [],
-);
+const { typeLabel, people } = await getMediaCredits(entry);
 const byline = new Intl.ListFormat("en", {
   style: "long",
   type: "conjunction",
-}).format(peopleNames);
+}).format(people.map((person) => person.data.name));
 const href = getMediaPath(entry);
 ---
 
