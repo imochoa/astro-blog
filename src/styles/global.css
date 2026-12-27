@@ -1,5 +1,8 @@
 /* Site-wide foundations. Component-specific styles live with their components. */
 
+/* These Nerd Fonts are kept on purpose but no font-family uses them yet, so
+   browsers never download them. See TODO.md. */
+
 @font-face {
   font-family: "FiraCode Nerd Font Web";
   src: url("/fonts/nerd-fonts/FiraCodeNerdFont-Regular.woff2") format("woff2");
