@@ -10,7 +10,7 @@ const renderMath = (source, displayMode) => {
   const markup = katex.renderToString(source, {
     displayMode,
     output: "htmlAndMathml",
-    throwOnError: false,
+    throwOnError: true,
   });
   const [rendered] = fromHtml(markup, { fragment: true }).children;
   return rendered;
