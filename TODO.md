@@ -3,6 +3,14 @@
 Open items from the repository audit of 2026-12-27. Nothing here is broken;
 each item is a decision that was put off.
 
+## HSTS is not live yet
+
+The header is merged in the server configuration, but the server still runs the
+old file.
+
+- [ ] Pull the server configuration on the host and restart Nginx, then check:
+      `curl -sI https://blog.imochoa.com/ | grep -i strict-transport`
+
 ## Nerd Fonts are shipped but not used
 
 `public/fonts/nerd-fonts/` (4.2 MB) and the four `@font-face` rules at the top
